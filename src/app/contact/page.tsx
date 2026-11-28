@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
-import { PageIntro } from "@/components/page-intro";
+import { Clock, MessageCircle, Phone } from "lucide-react";
+import { PageIntro, SectionHeading } from "@/components/page-intro";
+import { ContactLocationMap } from "@/components/contact-location-map";
 import { EmailCard, ServiceSelectNote } from "@/components/contact-service";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
@@ -49,20 +50,6 @@ export default function ContactPage() {
               <a href={site.whatsapp.href}>{site.whatsapp.label}</a>
             </div>
           </article>
-          <article className="contact-card">
-            <span className="service-icon"><MapPin size={20} aria-hidden /></span>
-            <div>
-              <h3>Service areas</h3>
-              <p style={{ margin: 0, color: "var(--ink)", fontWeight: 600 }}>{site.cities.join(" · ")}</p>
-              <nav className="map-links" aria-label="Find us on Google Maps">
-                {site.cities.map((city) => (
-                  <a key={city} href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Blue & White HR Management Services, ${city}`)}`} target="_blank" rel="noopener noreferrer">
-                    {city} on Maps
-                  </a>
-                ))}
-              </nav>
-            </div>
-          </article>
         </div>
       </div>
 
@@ -81,6 +68,12 @@ export default function ContactPage() {
           </ul>
         </div>
       </aside>
+    </section>
+    <section className="section section-tint" id="locations">
+      <div className="shell">
+        <SectionHeading title="Service area maps" />
+        <ContactLocationMap />
+      </div>
     </section>
   </>;
 }

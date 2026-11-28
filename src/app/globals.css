@@ -212,8 +212,6 @@ button { cursor: pointer; font-family: inherit; }
 
 /* ---------- Testimonials ---------- */
 .testimonial-card { display: flex; flex-direction: column; }
-.map-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.75rem; }
-.map-links a { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; font-weight: 600; color: var(--blue); }
 
 /* ---------- CTA banner ---------- */
 .contact-banner { position: relative; overflow: clip; display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); align-items: center; gap: 2rem; padding: clamp(2.25rem, 5vw, 3.5rem); color: #d9e4f5; background: linear-gradient(135deg, var(--navy-950), var(--navy-800)); border-radius: 1.1rem; }
@@ -258,6 +256,17 @@ button { cursor: pointer; font-family: inherit; }
 .contact-side li { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.9rem; color: var(--muted); }
 .contact-side li svg { color: var(--gold); flex-shrink: 0; margin-top: 0.15rem; }
 .service-select-note { margin-bottom: 1.5rem; padding: 0.9rem 1.1rem; border-radius: 0.6rem; background: #eef4ff; border: 1px solid #cddcf7; color: var(--blue-dark); font-size: 0.92rem; font-weight: 600; }
+.contact-map { border: 1px solid var(--line); border-radius: 1rem; background: var(--white); box-shadow: 0 0.75rem 2rem rgba(10,30,51,0.06); }
+.contact-map-cities { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; padding: 0.75rem; }
+.contact-map-cities button { display: flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 44px; padding: 0.5rem; border: 1px solid var(--line); border-radius: 0.6rem; background: var(--paper); color: var(--navy-800); font-size: 0.92rem; font-weight: 650; }
+.contact-map-cities button svg { flex-shrink: 0; }
+.contact-map-cities button:hover { border-color: var(--navy-700); }
+.contact-map-cities button[aria-pressed="true"] { border-color: var(--navy-900); background: var(--navy-900); color: var(--white); }
+.contact-map-cities button[aria-pressed="true"] svg { color: var(--gold-light); }
+.contact-map iframe { display: block; width: 100%; height: clamp(300px, 47vw, 450px); border: 0; background: var(--line-soft); }
+.contact-map-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 1rem; padding: 0.45rem 1rem; color: var(--muted); font-size: 0.9rem; }
+.contact-map-footer a { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; color: var(--blue); font-weight: 650; }
+.contact-map-footer a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
 
 /* ---------- Prose (privacy / terms) ---------- */
 .prose { max-width: 70ch; }
@@ -338,6 +347,7 @@ button { cursor: pointer; font-family: inherit; }
   .related-services { grid-template-columns: 1fr; }
 }
 @media (max-width: 540px) {
+  .contact-map-cities { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .service-grid, .card-grid-3, .stat-band { grid-template-columns: 1fr; }
   .stat-band > div { border-left: none; border-top: 1px solid var(--line); }
   .stat-band > div:first-child { border-top: none; }

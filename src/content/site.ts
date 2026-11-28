@@ -13,7 +13,7 @@ export const site = {
   workingDays: null, // TODO
   legalEntity: null, // TODO
   gstin: null, // TODO
-  officeAddresses: [], // TODO — once set, update the contact page's map links to use the address instead of a name+city search.
+  officeAddresses: [], // TODO — confirm exact addresses before showing office pins.
   socialProfiles: [], // TODO
   clientStatistics: null, // TODO
   // Carried over verbatim from the live site (blueandwhite.co.in). Confirm these
@@ -52,10 +52,10 @@ export const navigation = [
 ] as const;
 
 export const locations = [
-  { city: "Mumbai", note: "Infrastructure and hotel projects." },
-  { city: "Thane", note: "Manufacturing and builders." },
-  { city: "Mangalore", note: "Construction and IT employers." },
-  { city: "Udupi", note: "Local and traditional industries." },
+  { city: "Mumbai", state: "Maharashtra", note: "Infrastructure and hotel projects." },
+  { city: "Thane", state: "Maharashtra", note: "Manufacturing and builders." },
+  { city: "Mangalore", state: "Karnataka", note: "Construction and IT employers." },
+  { city: "Udupi", state: "Karnataka", note: "Local and traditional industries." },
 ] as const;
 
 export const industries = [
