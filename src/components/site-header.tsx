@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -31,6 +31,15 @@ export function SiteHeader() {
         menuButton.current?.focus();
       }
     }}>
+      <div className="header-top">
+        <div className="shell">
+          <div className="header-top-left">
+            <a href={site.phone.href}><Phone size={13} aria-hidden />{site.phone.label}</a>
+            <a href={`mailto:${site.email}`}><Mail size={13} aria-hidden />{site.email}</a>
+          </div>
+          <div className="header-top-right">Serving {site.cities.join(" · ")}</div>
+        </div>
+      </div>
       <div className="shell navigation">
         <Link href="/" className="brand" onClick={closeMenus}>
           <Image src="/images/logo.webp" alt={site.name} width={168} height={84} unoptimized />

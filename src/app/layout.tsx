@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Jost, Open_Sans } from "next/font/google";
+import { Sora, Inter } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const headings = Jost({ subsets: ["latin"], variable: "--font-heading", display: "swap" });
-const body = Open_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const headings = Sora({ subsets: ["latin"], variable: "--font-heading", display: "swap", weight: ["500", "600", "700"] });
+const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 export const viewport: Viewport = { viewportFit: "cover" };
 

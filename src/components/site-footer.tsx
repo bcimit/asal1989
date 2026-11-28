@@ -1,37 +1,52 @@
-import { Mail, MessageCircle, Phone } from "lucide-react";
+import { Clock, Globe, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { navigation, site } from "@/content/site";
 import { services } from "@/content/services";
 
 export function SiteFooter() {
+  const socials = site.socialProfiles as readonly { platform: string; url: string }[];
   return <>
     <footer className="site-footer">
-      <div className="shell footer-grid">
-        <div>
-          <Link href="/" className="footer-brand">{site.shortName}</Link>
-          <p>HR Management Services</p>
-        </div>
-        <div>
-          <h2>Explore</h2>
-          <ul>{navigation.map(({ label, href }) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul>
-        </div>
-        <div>
-          <h2>Services</h2>
-          <ul>{services.slice(0, 4).map((service) => <li key={service.slug}><Link href={`/services/${service.slug}`}>{service.title}</Link></li>)}</ul>
-        </div>
-        <div>
-          <h2>Contact</h2>
-          <ul>
-            <li><a href={site.phone.href}>{site.phone.label}</a></li>
-            <li><a href={site.whatsapp.href}>WhatsApp {site.whatsapp.label}</a></li>
-            <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-            <li>{site.hours}</li>
-          </ul>
+      <div className="footer-top">
+        <div className="shell footer-grid">
+          <div>
+            <Link href="/" className="footer-brand">
+              <Image src="/images/logo.webp" alt="" width={32} height={17} unoptimized />
+              {site.shortName}
+            </Link>
+            <p>HR outsourcing, payroll and labour-law compliance for construction, infrastructure and hospitality businesses.</p>
+            {socials.length > 0 && (
+              <div className="footer-social">
+                {socials.map(({ platform, url }) => (
+                  <a key={platform} href={url} target="_blank" rel="noopener noreferrer" aria-label={`Blue & White on ${platform}`}><Globe size={17} aria-hidden /></a>
+                ))}
+              </div>
+            )}
+          </div>
+          <div>
+            <h2>Explore</h2>
+            <ul>{navigation.map(({ label, href }) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul>
+          </div>
+          <div>
+            <h2>Services</h2>
+            <ul>{services.slice(0, 5).map((service) => <li key={service.slug}><Link href={`/services/${service.slug}`}>{service.title}</Link></li>)}</ul>
+          </div>
+          <div>
+            <h2>Contact</h2>
+            <ul>
+              <li><a href={site.phone.href}><Phone size={13} aria-hidden style={{ display: "inline", marginRight: "0.4rem" }} />{site.phone.label}</a></li>
+              <li><a href={site.whatsapp.href}><MessageCircle size={13} aria-hidden style={{ display: "inline", marginRight: "0.4rem" }} />WhatsApp {site.whatsapp.label}</a></li>
+              <li><a href={`mailto:${site.email}`}><Mail size={13} aria-hidden style={{ display: "inline", marginRight: "0.4rem" }} />{site.email}</a></li>
+              <li><MapPin size={13} aria-hidden style={{ display: "inline", marginRight: "0.4rem" }} />{site.cities.join(" · ")}</li>
+              <li><Clock size={13} aria-hidden style={{ display: "inline", marginRight: "0.4rem" }} />{site.hours}</li>
+            </ul>
+          </div>
         </div>
       </div>
       <div className="shell footer-base">
         <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
-        <div><Link href="/privacy-policy">Privacy</Link><Link href="/terms">Terms</Link></div>
+        <div><Link href="/privacy-policy">Privacy policy</Link><Link href="/terms">Terms</Link></div>
       </div>
     </footer>
     <nav className="mobile-contact" aria-label="Contact shortcuts">
