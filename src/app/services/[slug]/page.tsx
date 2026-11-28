@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { PageIntro } from "@/components/page-intro";
 import { getService, services } from "@/content/services";
 import { site } from "@/content/site";
+import { withBasePath } from "@/lib/base-path";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -45,7 +46,7 @@ export default async function ServicePage({ params }: Props) {
 
     <section className="section shell feature-grid">
       <div className="feature-image-wrap">
-        <Image className="feature-image" src={service.image} alt="" width={736} height={490} sizes="(max-width: 900px) 100vw, 45vw" />
+        <Image className="feature-image" src={withBasePath(service.image)} alt="" width={736} height={490} sizes="(max-width: 900px) 100vw, 45vw" />
       </div>
       <div>
         <h4>Overview</h4>

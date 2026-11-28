@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
-import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import Link from "next/link";
+import { Suspense } from "react";
+import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
 import { PageIntro } from "@/components/page-intro";
-import { getService, services } from "@/content/services";
+import { EmailCard, ServiceSelectNote } from "@/components/contact-service";
+import { services } from "@/content/services";
 import { site } from "@/content/site";
 
 const description = "Contact Blue & White about HR outsourcing, payroll, recruitment and statutory compliance support in Maharashtra and Karnataka.";
@@ -13,19 +16,15 @@ export const metadata: Metadata = {
   openGraph: { title: "Contact Blue & White", description, url: "/contact" },
 };
 
-export default async function ContactPage({ searchParams }: { searchParams: Promise<{ service?: string | string[] }> }) {
-  const { service: slug } = await searchParams;
-  const service = typeof slug === "string" ? getService(slug) : undefined;
-  const subject = service ? `?subject=${encodeURIComponent(`Enquiry about ${service.title}`)}` : "";
-
+export default function ContactPage() {
   return <>
     <PageIntro title="Contact us" description="We reply within one business day." parent={{ href: "/", label: "Home" }} />
 
     <section className="section shell contact-layout">
       <div>
-        {service && (
-          <p className="service-select-note">Enquiring about: {service.title}</p>
-        )}
+        <Suspense fallback={null}>
+          <ServiceSelectNote />
+        </Suspense>
         <div className="contact-cards">
           <article className="contact-card">
             <span className="service-icon"><Phone size={20} aria-hidden /></span>
@@ -35,13 +34,14 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
               <p>{site.hours}</p>
             </div>
           </article>
-          <article className="contact-card">
-            <span className="service-icon"><Mail size={20} aria-hidden /></span>
-            <div>
-              <h3>Email us</h3>
-              <a href={`mailto:${site.email}${subject}`}>{site.email}</a>
-            </div>
-          </article>
+          <Suspense fallback={
+            <article className="contact-card">
+              <span className="service-icon"><Phone size={0} aria-hidden /></span>
+              <div><h3>Email us</h3><a href={`mailto:${site.email}`}>{site.email}</a></div>
+            </article>
+          }>
+            <EmailCard />
+          </Suspense>
           <article className="contact-card">
             <span className="service-icon"><MessageCircle size={20} aria-hidden /></span>
             <div>
@@ -76,7 +76,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
           <h4 style={{ marginBottom: "0.6rem" }}>Popular services</h4>
           <ul style={{ marginTop: 0 }}>
             {services.slice(0, 4).map((item) => (
-              <li key={item.slug}><a href={`/services/${item.slug}`} style={{ color: "var(--blue)", fontWeight: 600 }}>{item.title}</a></li>
+              <li key={item.slug}><Link href={`/services/${item.slug}`} style={{ color: "var(--blue)", fontWeight: 600 }}>{item.title}</Link></li>
             ))}
           </ul>
         </div>

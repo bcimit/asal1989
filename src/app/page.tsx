@@ -6,6 +6,7 @@ import { HeroSceneLoader } from "@/components/hero-scene-loader";
 import { SectionHeading } from "@/components/page-intro";
 import { ServiceGrid } from "@/components/service-grid";
 import { engagementSteps, industries, locations, reasons, site, valueProps } from "@/content/site";
+import { withBasePath } from "@/lib/base-path";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -50,7 +51,7 @@ export default function Home() {
           </div>
           <div className="hero-visual">
             <div className="hero-visual-frame">
-              <Image src="/images/hr-advisory-hero.webp" alt="Blue & White consultants meeting with a site team" fill priority sizes="(max-width: 900px) 100vw, 50vw" />
+              <Image src={withBasePath("/images/hr-advisory-hero.webp")} alt="Blue & White consultants meeting with a site team" fill priority sizes="(max-width: 900px) 100vw, 50vw" />
             </div>
             <div className="hero-badge">
               <span className="hero-badge-icon"><ShieldCheck size={22} aria-hidden /></span>
@@ -78,7 +79,7 @@ export default function Home() {
       <section className="section section-tint">
         <div className="shell feature-grid">
           <div className="feature-image-wrap">
-            <Image className="feature-image" src="/images/team.webp" alt="" width={539} height={360} sizes="(max-width: 900px) 100vw, 45vw" />
+            <Image className="feature-image" src={withBasePath("/images/team.webp")} alt="" width={539} height={360} sizes="(max-width: 900px) 100vw, 45vw" />
             <div className="feature-tag">30+ years combined HR leadership</div>
           </div>
           <div>
@@ -131,7 +132,7 @@ export default function Home() {
             </div>
           </div>
           <div className="feature-image-wrap">
-            <Image className="feature-image" src="/images/hero.webp" alt="" width={720} height={496} sizes="(max-width: 900px) 100vw, 45vw" />
+            <Image className="feature-image" src={withBasePath("/images/hero.webp")} alt="" width={720} height={496} sizes="(max-width: 900px) 100vw, 45vw" />
           </div>
         </div>
       </section>

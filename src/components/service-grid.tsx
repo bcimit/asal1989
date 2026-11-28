@@ -12,6 +12,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { services } from "@/content/services";
+import { withBasePath } from "@/lib/base-path";
 
 const serviceIcons = {
   "hr-compliance": ClipboardCheck,
@@ -32,7 +33,7 @@ export function ServiceGrid({ legacyLinks = false, compact = false, exclude }: {
       return (
         <article className="service-card" key={service.slug} id={legacyLinks ? service.legacyId : undefined}>
           <Link href={`/services/${service.slug}`} className="service-card-link">
-            {!compact && <Image src={service.image} alt="" width={736} height={460} sizes="(max-width: 600px) 95vw, (max-width: 980px) 46vw, 25vw" />}
+            {!compact && <Image src={withBasePath(service.image)} alt="" width={736} height={460} sizes="(max-width: 600px) 95vw, (max-width: 980px) 46vw, 25vw" />}
             <div className="service-card-copy">
               {compact ? (
                 <span className="service-icon"><Icon size={23} strokeWidth={1.75} aria-hidden /></span>

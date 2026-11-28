@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { navigation, site } from "@/content/site";
 import { services } from "@/content/services";
+import { withBasePath } from "@/lib/base-path";
 
 export function SiteFooter() {
   const socials = site.socialProfiles as readonly { platform: string; url: string }[];
@@ -12,7 +13,7 @@ export function SiteFooter() {
         <div className="shell footer-grid">
           <div>
             <Link href="/" className="footer-brand">
-              <Image src="/images/logo.webp" alt="" width={32} height={17} unoptimized />
+              <Image src={withBasePath("/images/logo.webp")} alt="" width={32} height={17} unoptimized />
               {site.shortName}
             </Link>
             <p>HR outsourcing for site-based industries.</p>

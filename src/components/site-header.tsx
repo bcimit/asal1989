@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 import { navigation, site } from "@/content/site";
 import { services } from "@/content/services";
+import { withBasePath } from "@/lib/base-path";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -42,7 +43,7 @@ export function SiteHeader() {
       </div>
       <div className="shell navigation">
         <Link href="/" className="brand" onClick={closeMenus}>
-          <Image src="/images/logo.webp" alt={site.name} width={168} height={84} unoptimized />
+          <Image src={withBasePath("/images/logo.webp")} alt={site.name} width={168} height={84} unoptimized />
         </Link>
         <button ref={menuButton} className="nav-toggle" type="button" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="site-navigation" onClick={() => {
           setOpen(!open);

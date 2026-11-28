@@ -5,6 +5,7 @@ import { ArrowRight, Award, Target, Users } from "lucide-react";
 import { PageIntro, SectionHeading } from "@/components/page-intro";
 import { TestimonialGrid } from "@/components/testimonial-grid";
 import { engagementSteps, industries, reasons, team } from "@/content/site";
+import { withBasePath } from "@/lib/base-path";
 
 const description = "Meet Blue & White, an HR management partner for construction, infrastructure and hospitality businesses across Maharashtra and Karnataka.";
 
@@ -21,7 +22,7 @@ export default function About() {
 
     <section className="section shell feature-grid" id="mission">
       <div className="feature-image-wrap">
-        <Image className="feature-image" src="/images/team.webp" alt="" width={539} height={360} sizes="(max-width: 900px) 100vw, 45vw" />
+        <Image className="feature-image" src={withBasePath("/images/team.webp")} alt="" width={539} height={360} sizes="(max-width: 900px) 100vw, 45vw" />
         <div className="feature-tag">Founded by HR practitioners</div>
       </div>
       <div>
@@ -89,7 +90,7 @@ export default function About() {
           </div>
         </div>
         <div className="feature-image-wrap">
-          <Image className="feature-image" src="/images/hr-advisory-hero.webp" alt="" width={720} height={496} sizes="(max-width: 900px) 100vw, 45vw" />
+          <Image className="feature-image" src={withBasePath("/images/hr-advisory-hero.webp")} alt="" width={720} height={496} sizes="(max-width: 900px) 100vw, 45vw" />
         </div>
       </div>
     </section>
