@@ -19,7 +19,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   const subject = service ? `?subject=${encodeURIComponent(`Enquiry about ${service.title}`)}` : "";
 
   return <>
-    <PageIntro title="Contact us" description="Tell us about your workforce and sites. A consultant will get back to you within one business day." parent={{ href: "/", label: "Home" }} />
+    <PageIntro title="Contact us" description="We reply within one business day." parent={{ href: "/", label: "Home" }} />
 
     <section className="section shell contact-layout">
       <div>
@@ -40,7 +40,6 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
             <div>
               <h3>Email us</h3>
               <a href={`mailto:${site.email}${subject}`}>{site.email}</a>
-              <p>We reply within one business day.</p>
             </div>
           </article>
           <article className="contact-card">
@@ -48,7 +47,6 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
             <div>
               <h3>WhatsApp</h3>
               <a href={site.whatsapp.href}>{site.whatsapp.label}</a>
-              <p>Fastest way to reach us during business hours.</p>
             </div>
           </article>
           <article className="contact-card">
@@ -56,7 +54,6 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
             <div>
               <h3>Service areas</h3>
               <p style={{ margin: 0, color: "var(--ink)", fontWeight: 600 }}>{site.cities.join(" · ")}</p>
-              <p>Office addresses will be published here once confirmed.</p>
             </div>
           </article>
         </div>
@@ -64,10 +61,9 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
 
       <aside className="contact-side">
         <h3>What happens next</h3>
-        <p>A consultant reviews your enquiry and gets back to you with questions or a proposed scope.</p>
         <ul>
-          <li><Clock size={16} aria-hidden /><span>Replies within one business day, {site.hours}</span></li>
-          <li><MessageCircle size={16} aria-hidden /><span>WhatsApp for the fastest response</span></li>
+          <li><Clock size={16} aria-hidden /><span>Reply within one business day</span></li>
+          <li><MessageCircle size={16} aria-hidden /><span>WhatsApp for fastest response</span></li>
         </ul>
         <div style={{ marginTop: "1.5rem" }}>
           <h4 style={{ marginBottom: "0.6rem" }}>Popular services</h4>

@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function ServicesPage() {
   return <>
-    <PageIntro title="HR services" description="Eight services that cover the full employee lifecycle, available individually or as one outsourced HR function." parent={{ href: "/", label: "Home" }} />
+    <PageIntro title="HR services" description="Eight services, individually or end to end." parent={{ href: "/", label: "Home" }} />
 
     <section className="section shell" aria-label="All HR services">
       <ServiceGrid legacyLinks />
@@ -35,7 +35,7 @@ export default function ServicesPage() {
       <div className="contact-banner">
         <div>
           <h2>Not sure which service you need?</h2>
-          <p>Describe your workforce and sites, and we&apos;ll recommend the right combination of services.</p>
+          <p>Tell us about your workforce. We&apos;ll recommend the right fit.</p>
         </div>
         <div className="actions">
           <Link className="button button-light" href="/contact">Get a recommendation <ArrowRight size={16} aria-hidden /></Link>

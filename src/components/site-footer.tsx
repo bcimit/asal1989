@@ -15,7 +15,7 @@ export function SiteFooter() {
               <Image src="/images/logo.webp" alt="" width={32} height={17} unoptimized />
               {site.shortName}
             </Link>
-            <p>HR outsourcing, payroll and labour-law compliance for construction, infrastructure and hospitality businesses.</p>
+            <p>HR outsourcing for site-based industries.</p>
             {socials.length > 0 && (
               <div className="footer-social">
                 {socials.map(({ platform, url }) => (

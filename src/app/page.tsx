@@ -35,7 +35,7 @@ export default function Home() {
           <div className="hero-copy">
             <span className="hero-kicker"><span><ShieldCheck size={13} aria-hidden /></span>HR outsourcing for site-based workforces</span>
             <h1>HR and compliance support you can <span className="accent">hand over</span></h1>
-            <p>Payroll, recruitment and statutory compliance for construction, infrastructure and hospitality businesses across Maharashtra and Karnataka.</p>
+            <p>Payroll, recruitment and compliance for construction, infrastructure and hospitality businesses.</p>
             <div className="actions">
               <Link href="/contact" className="button button-primary">Request a consultation <ArrowRight size={17} aria-hidden /></Link>
               <a className="button button-secondary" href={site.whatsapp.href}><MessageCircle size={19} aria-hidden />WhatsApp us</a>
@@ -67,7 +67,7 @@ export default function Home() {
 
       <section className="section shell" id="services">
         <div className="section-top">
-          <SectionHeading eyebrow="What we do" title="HR services built for site-based teams">Compliance, payroll and workforce support, delivered as one service or end to end.</SectionHeading>
+          <SectionHeading eyebrow="What we do" title="HR services built for site-based teams" />
           <Link className="button button-secondary" href="/services">View all services <ArrowRight size={16} aria-hidden /></Link>
         </div>
         <ServiceGrid compact />
@@ -81,7 +81,7 @@ export default function Home() {
           </div>
           <div>
             <h4>Who we serve</h4>
-            <SectionHeading title="Built for the industries that run on site discipline">Construction, infrastructure and hospitality employers face workforce and compliance demands that generic HR providers don&apos;t understand. We do.</SectionHeading>
+            <SectionHeading title="Built for site-based industries" />
             <div className="card-grid-3" style={{ marginBottom: "1.75rem" }}>
               {industries.map(({ name, note }) => {
                 const Icon = industryIcons[name];
@@ -150,7 +150,7 @@ export default function Home() {
         <div className="contact-banner">
           <div>
             <h2>Ready to hand over your HR workload?</h2>
-            <p>Tell us about your workforce and sites. We&apos;ll come back with a clear scope and timeline.</p>
+            <p>Tell us about your workforce. We&apos;ll come back with a clear scope.</p>
           </div>
           <div className="actions">
             <Link className="button button-light" href="/contact">Request a consultation</Link>
