@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Building2, HardHat, MapPin, MessageCircle, ShieldCheck, Utensils } from "lucide-react";
+import { HeroSceneLoader } from "@/components/hero-scene-loader";
 import { SectionHeading } from "@/components/page-intro";
 import { ServiceGrid } from "@/components/service-grid";
 import { engagementSteps, industries, locations, reasons, site } from "@/content/site";
@@ -31,6 +32,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
 
       <section className="hero">
+        <HeroSceneLoader />
         <div className="shell hero-grid">
           <div className="hero-copy">
             <span className="hero-kicker"><span><ShieldCheck size={13} aria-hidden /></span>HR outsourcing for site-based workforces</span>

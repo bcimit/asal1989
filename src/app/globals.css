@@ -96,8 +96,13 @@ button { cursor: pointer; font-family: inherit; }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; background: linear-gradient(165deg, var(--navy-950) 0%, var(--navy-800) 72%, var(--navy-700) 100%); overflow: clip; }
-.hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px); background-size: 42px 42px; mask-image: radial-gradient(ellipse 70% 60% at 30% 20%, black, transparent); }
-.hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: center; gap: clamp(2rem, 5vw, 4.5rem); padding-block: clamp(3.5rem, 7vw, 6rem); }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: 0; background-image: linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px); background-size: 42px 42px; mask-image: radial-gradient(ellipse 70% 60% at 30% 20%, black, transparent); }
+.hero-3d { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.hero-3d canvas { display: block; width: 100% !important; height: 100% !important; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background:
+    linear-gradient(100deg, var(--navy-950) 0%, rgba(6,20,35,0.7) 28%, rgba(6,20,35,0.15) 52%, transparent 66%),
+    linear-gradient(to bottom, transparent 60%, rgba(6,20,35,0.45) 100%); }
+.hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: center; gap: clamp(2rem, 5vw, 4.5rem); padding-block: clamp(3.5rem, 7vw, 6rem); }
 .hero-kicker { display: inline-flex; align-items: center; gap: 0.6rem; margin-bottom: 1.4rem; padding: 0.4rem 0.9rem 0.4rem 0.6rem; border-radius: 99px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); font-size: 0.82rem; font-weight: 650; color: #d7e2f3; }
 .hero-kicker span { display: inline-grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 99px; background: var(--gold); color: var(--navy-950); }
 .hero h1 { color: #fff; font-size: clamp(2.6rem, 5.6vw, 4.1rem); max-width: 14ch; }
