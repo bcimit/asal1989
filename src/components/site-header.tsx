@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
+import { BriefcaseBusiness, ChevronDown, House, Mail, Menu, MessageSquare, Phone, UsersRound, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -9,8 +9,16 @@ import { navigation, site } from "@/content/site";
 import { services } from "@/content/services";
 import { withBasePath } from "@/lib/base-path";
 
+const navigationIcons = {
+  "/": House,
+  "/about": UsersRound,
+  "/services": BriefcaseBusiness,
+  "/contact": MessageSquare,
+} satisfies Record<(typeof navigation)[number]["href"], typeof House>;
+
 export function SiteHeader() {
   const pathname = usePathname();
+  const currentPath = pathname.replace(/\/$/, "") || "/";
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -50,21 +58,34 @@ export function SiteHeader() {
           setServicesOpen(false);
         }}>{open ? <X aria-hidden /> : <Menu aria-hidden />}</button>
         <nav id="site-navigation" className={open ? "site-nav is-open" : "site-nav"} aria-label="Main navigation">
-          {navigation.map(({ label, href }) => (
-            <div key={href} className="nav-item" onBlur={href === "/services" ? (event) => {
-              if (!event.currentTarget.contains(event.relatedTarget)) setServicesOpen(false);
-            } : undefined}>
-              <Link href={href} aria-current={pathname === href ? "page" : undefined} className={href !== "/" && pathname.startsWith(href) ? "nav-active" : undefined} onClick={closeMenus}>{label}</Link>
-              {href === "/services" && <>
-                <button type="button" ref={servicesButton} aria-label={servicesOpen ? "Hide service links" : "Show service links"} aria-expanded={servicesOpen} aria-controls="service-navigation" className="submenu-toggle" onClick={() => setServicesOpen(!servicesOpen)}>
-                  <ChevronDown size={16} aria-hidden />
-                </button>
-                <ul className="service-menu" id="service-navigation" hidden={!servicesOpen}>
-                  {services.map((service) => <li key={service.slug}><Link href={`/services/${service.slug}`} onClick={closeMenus}>{service.title}</Link></li>)}
-                </ul>
-              </>}
-            </div>
-          ))}
+          {navigation.map(({ label, href }) => {
+            const Icon = navigationIcons[href];
+            const hasSubmenu = href === "/services";
+            const isCurrentPage = currentPath === href;
+            const isCurrentSection = isCurrentPage || (hasSubmenu && currentPath.startsWith("/services/"));
+
+            return (
+              <div key={href} className="nav-item" data-current={isCurrentSection || undefined} onBlur={hasSubmenu ? (event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) setServicesOpen(false);
+              } : undefined}>
+                <Link className="nav-link" href={href} aria-current={isCurrentPage ? "page" : undefined} onClick={closeMenus}>
+                  <span className="nav-icon"><Icon size={17} strokeWidth={1.8} aria-hidden /></span>
+                  {label}
+                </Link>
+                {hasSubmenu && <>
+                  <button type="button" ref={servicesButton} aria-label={servicesOpen ? "Hide service links" : "Show service links"} aria-expanded={servicesOpen} aria-controls="service-navigation" className="submenu-toggle" onClick={() => setServicesOpen(!servicesOpen)}>
+                    <ChevronDown size={15} strokeWidth={2} aria-hidden />
+                  </button>
+                  <ul className="service-menu" id="service-navigation" hidden={!servicesOpen}>
+                    {services.map(({ slug, title }) => {
+                      const serviceHref = `/services/${slug}`;
+                      return <li key={slug}><Link href={serviceHref} aria-current={currentPath === serviceHref ? "page" : undefined} onClick={closeMenus}>{title}</Link></li>;
+                    })}
+                  </ul>
+                </>}
+              </div>
+            );
+          })}
         </nav>
         <Link href="/contact" className="button button-primary header-cta">Request a consultation</Link>
       </div>
