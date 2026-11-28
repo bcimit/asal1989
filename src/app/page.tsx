@@ -1,103 +1,76 @@
+import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { MapPin, MessageCircle } from "lucide-react";
+import { SectionHeading } from "@/components/page-intro";
+import { ServiceGrid } from "@/components/service-grid";
+import { site } from "@/content/site";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: { title: site.name, description: site.description, url: "/" },
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.name,
+  url: site.url,
+  logo: new URL("/images/logo.webp", site.url).href,
+  email: site.email,
+  telephone: site.phone.href.slice(4),
+  areaServed: site.cities,
+};
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
+      <section className="hero">
+        <div className="shell hero-grid">
+          <div className="hero-copy">
+            <p className="eyebrow">HR outsourcing and advisory</p>
+            <h1>Practical HR support for growing businesses</h1>
+            <p>From hiring and payroll to statutory compliance, Blue &amp; White helps businesses manage their workforce across Maharashtra and Karnataka.</p>
+            <div className="actions">
+              <Link href="/contact" className="button button-primary">Request a consultation</Link>
+              <a className="button button-secondary" href={site.whatsapp.href}><MessageCircle size={19} aria-hidden />WhatsApp us</a>
+            </div>
+          </div>
+          <div className="hero-visual">
+            <Image src="/images/hero.webp" alt="Construction and business professionals at a worksite" fill priority sizes="(max-width: 900px) 100vw, 50vw" />
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </section>
+
+      <section className="location-strip" aria-label="Service areas">
+        <div className="shell location-inner">
+          <p><MapPin size={20} aria-hidden />Serving businesses in</p>
+          <ul>{site.cities.map((city) => <li key={city}>{city}</li>)}</ul>
+        </div>
+      </section>
+
+      <section className="section shell" id="services">
+        <SectionHeading eyebrow="Our services" title="From recruitment to ongoing HR operations">Choose the support your team needs, from a specific compliance task to ongoing HR outsourcing.</SectionHeading>
+        <ServiceGrid />
+      </section>
+
+      <section className="section section-tint">
+        <div className="shell feature-grid">
+          <Image className="feature-image" src="/images/team.webp" alt="" width={539} height={360} sizes="(max-width: 900px) 100vw, 45vw" />
+          <div>
+            <SectionHeading eyebrow="About Blue & White" title="HR support grounded in your industry">We work with businesses in construction, infrastructure and hospitality. Our team helps organise workforce records, manage payroll and statutory obligations, and put practical HR processes in place.</SectionHeading>
+            <Link className="button button-secondary" href="/about">Meet Blue &amp; White</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section shell" id="enquire">
+        <div className="contact-banner">
+          <div><h2>Let’s discuss your HR needs</h2><p>Tell us where you need support and which locations you operate in.</p></div>
+          <Link className="button button-light" href="/contact">Contact Blue &amp; White</Link>
+        </div>
+      </section>
+    </>
   );
 }
