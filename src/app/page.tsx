@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Building2, HardHat, MapPin, MessageCircle, ShieldCheck, Utensils } from "lucide-react";
+import { ArrowRight, Building2, CheckCircle2, HardHat, MapPin, MessageCircle, ShieldCheck, Utensils } from "lucide-react";
 import { HeroSceneLoader } from "@/components/hero-scene-loader";
 import { SectionHeading } from "@/components/page-intro";
 import { ServiceGrid } from "@/components/service-grid";
-import { engagementSteps, industries, locations, reasons, site } from "@/content/site";
+import { engagementSteps, industries, locations, reasons, site, valueProps } from "@/content/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -145,6 +145,17 @@ export default function Home() {
               <p>{note}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="section section-tint">
+        <div className="shell">
+          <SectionHeading eyebrow="Talk to us today" title="Get in touch, and we can" />
+          <ul className="value-prop-list">
+            {valueProps.map((item) => (
+              <li key={item}><CheckCircle2 size={18} aria-hidden />{item}</li>
+            ))}
+          </ul>
         </div>
       </section>
 

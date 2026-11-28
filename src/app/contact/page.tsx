@@ -54,6 +54,13 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
             <div>
               <h3>Service areas</h3>
               <p style={{ margin: 0, color: "var(--ink)", fontWeight: 600 }}>{site.cities.join(" · ")}</p>
+              <nav className="map-links" aria-label="Find us on Google Maps">
+                {site.cities.map((city) => (
+                  <a key={city} href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Blue & White HR Management Services, ${city}`)}`} target="_blank" rel="noopener noreferrer">
+                    {city} on Maps
+                  </a>
+                ))}
+              </nav>
             </div>
           </article>
         </div>

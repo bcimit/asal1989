@@ -13,6 +13,9 @@ export const services = ([
       "Labour-law audit reports with corrective action plans",
       "HR policy drafting in line with current law",
       "Liaison with government departments and inspectors",
+      "Offer letters, appointment orders and employee files",
+      "Factory and labour compliance file management",
+      "HR audits for contractor and workforce documentation",
     ],
   },
   {
@@ -109,11 +112,11 @@ export const services = ([
     summary: "A complete outsourced HR function, from onboarding to exit, run by our team.",
     intro: "One accountable team runs your whole HR function, end to end.",
     details: [
-      "Onboarding, documentation and employee records",
-      "Payroll, attendance and statutory compliance",
-      "Employee helpdesk and query resolution",
-      "Exit management and full-and-final settlements",
-      "Monthly HR MIS reporting",
+      "Complete HR department outsourcing",
+      "On-site HR manager deployment",
+      "SOP (standard operating procedure) development",
+      "Monthly HR health-check reports",
+      "Compliance calendar monitoring",
     ],
   },
 ] as const).map((service, index) => ({

@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Award, Target, Users } from "lucide-react";
 import { PageIntro, SectionHeading } from "@/components/page-intro";
-import { engagementSteps, industries, reasons } from "@/content/site";
+import { TestimonialGrid } from "@/components/testimonial-grid";
+import { engagementSteps, industries, reasons, team } from "@/content/site";
 
 const description = "Meet Blue & White, an HR management partner for construction, infrastructure and hospitality businesses across Maharashtra and Karnataka.";
 
@@ -98,13 +99,24 @@ export default function About() {
         <span className="eyebrow" style={{ justifyContent: "center" }}>Our team</span>
         <h2>A small team, directly accountable to you</h2>
         <p style={{ color: "var(--muted)", margin: "0.75rem auto 2rem", maxWidth: "56ch" }}>
-          One named consultant per client. Profiles coming soon.
+          One named consultant per client. Full profiles coming soon.
         </p>
-        <div className="card-grid-3">
-          <div className="info-card"><span className="service-icon"><Users size={22} aria-hidden /></span><h3>HR Consultants</h3><p>Lead each client relationship.</p></div>
-          <div className="info-card"><span className="service-icon"><Users size={22} aria-hidden /></span><h3>Payroll &amp; Compliance</h3><p>Run payroll and filings.</p></div>
-          <div className="info-card"><span className="service-icon"><Users size={22} aria-hidden /></span><h3>Recruitment</h3><p>Source and verify workforce.</p></div>
+        <div className="card-grid-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))" }}>
+          {team.map(({ role, note }) => (
+            <div className="info-card" key={role}>
+              <span className="service-icon"><Users size={22} aria-hidden /></span>
+              <h3>{role}</h3>
+              <p>{note}</p>
+            </div>
+          ))}
         </div>
+      </div>
+    </section>
+
+    <section className="section section-tint" id="testimonials">
+      <div className="shell">
+        <SectionHeading eyebrow="Client feedback" title="What clients say" />
+        <TestimonialGrid />
       </div>
     </section>
 

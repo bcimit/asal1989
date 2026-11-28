@@ -13,11 +13,36 @@ export const site = {
   workingDays: null, // TODO
   legalEntity: null, // TODO
   gstin: null, // TODO
-  officeAddresses: [], // TODO
+  officeAddresses: [], // TODO — once set, update the contact page's map links to use the address instead of a name+city search.
   socialProfiles: [], // TODO
   clientStatistics: null, // TODO
-  testimonials: [], // TODO
+  // Carried over verbatim from the live site (blueandwhite.co.in). Confirm these
+  // are real, current clients before relaunch, and ask permission to use their names.
+  testimonials: [
+    { quote: "Blue & White helped us streamline contractor compliance and manpower documentation across multiple sites. Their HR files are audit-ready, and their field support is unmatched.", name: "Project Head", company: "Infrastructure Firm", city: "Mumbai" },
+    { quote: "From payroll to safety training, their HR team is responsive and knowledgeable. We've reduced absenteeism and improved site discipline.", name: "Admin Manager", company: "Builder", city: "Mangalore" },
+    { quote: "Their HRMS system is simple and effective. Our leave and attendance tracking is now smooth and digital.", name: "HR Head", company: "Hospitality Group", city: "Thane" },
+  ],
 } as const;
+
+// Team roster from the live site. The two old pages disagreed on the top title
+// (home said "Director – HRM & Compliance", About said "General Manager") —
+// confirm which is correct before relaunch.
+export const team = [
+  { role: "General Manager", note: "Leads the HR practice and client relationships." },
+  { role: "HR Officers", note: "Day-to-day HR operations and employee queries." },
+  { role: "Payroll Officers", note: "Monthly payroll processing and payslips." },
+  { role: "Compliance Officers", note: "Statutory filings and labour-law audits." },
+  { role: "Accounts Officer", note: "Invoicing and financial reconciliation." },
+] as const;
+
+// From the old homepage's "Contact us today to..." section.
+export const valueProps = [
+  "Hire qualified manpower quickly",
+  "Improve compliance with labour laws",
+  "Get HR documents, forms and files prepared professionally",
+  "Conduct workplace audits, training and reviews",
+] as const;
 
 export const navigation = [
   { label: "Home", href: "/" },
