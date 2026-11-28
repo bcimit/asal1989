@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function ServicesPage() {
   return <>
-    <PageIntro title="HR services" description={description} parent={{ href: "/", label: "Home" }} />
+    <PageIntro title="HR services" parent={{ href: "/", label: "Home" }} />
     <section className="section shell" aria-label="All HR services"><ServiceGrid legacyLinks /></section>
   </>;
 }

@@ -10,7 +10,6 @@ export function SiteFooter() {
         <div>
           <Link href="/" className="footer-brand">{site.shortName}</Link>
           <p>HR Management Services</p>
-          <p>Supporting businesses across Maharashtra and Karnataka.</p>
         </div>
         <div>
           <h2>Explore</h2>

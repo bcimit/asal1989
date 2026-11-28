@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, Mail, MapPin, Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -31,12 +31,6 @@ export function SiteHeader() {
         menuButton.current?.focus();
       }
     }}>
-      <div className="utility">
-        <div className="shell utility-inner">
-          <span><MapPin size={14} aria-hidden />{site.cities.join(" · ")}</span>
-          <a href={`mailto:${site.email}`}><Mail size={14} aria-hidden />{site.email}</a>
-        </div>
-      </div>
       <div className="shell navigation">
         <Link href="/" className="brand" onClick={closeMenus}>
           <Image src="/images/logo.webp" alt={site.name} width={168} height={84} unoptimized />

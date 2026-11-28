@@ -43,9 +43,9 @@ export default async function ServicePage({ params }: Props) {
     <section className="section shell feature-grid">
       <Image className="feature-image" src={service.image} alt="" width={736} height={490} sizes="(max-width: 900px) 100vw, 45vw" />
       <div>
-        <h2>How we can help</h2>
+        <h2>What’s included</h2>
         <ul className="detail-list">{service.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
-        <Link href={`/contact?service=${service.slug}`} className="button button-primary">Discuss this service</Link>
+        <Link href={`/contact?service=${service.slug}`} className="button button-primary">Enquire about this service</Link>
       </div>
     </section>
   </>;
