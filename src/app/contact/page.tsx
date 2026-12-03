@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Clock, MessageCircle, Phone } from "lucide-react";
+import { Clock, Mail, MessageCircle, Phone } from "lucide-react";
 import { PageIntro, SectionHeading } from "@/components/page-intro";
 import { ContactLocationMap } from "@/components/contact-location-map";
 import { EmailCard, ServiceSelectNote } from "@/components/contact-service";
@@ -37,7 +37,7 @@ export default function ContactPage() {
           </article>
           <Suspense fallback={
             <article className="contact-card">
-              <span className="service-icon"><Phone size={0} aria-hidden /></span>
+              <span className="service-icon"><Mail size={20} aria-hidden /></span>
               <div><h3>Email us</h3><a href={`mailto:${site.email}`}>{site.email}</a></div>
             </article>
           }>

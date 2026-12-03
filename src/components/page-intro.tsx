@@ -8,7 +8,11 @@ export function PageIntro({ title, description, parent }: {
 }) {
   return <section className="page-intro">
     <div className="shell page-intro-inner">
-      {parent && <nav className="breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden>/</span><Link href={parent.href}>{parent.label}</Link><span aria-hidden>/</span><span aria-current="page">{title}</span></nav>}
+      {parent && <nav className="breadcrumb" aria-label="Breadcrumb">
+        <Link href="/">Home</Link><span aria-hidden>/</span>
+        {parent.href !== "/" && <><Link href={parent.href}>{parent.label}</Link><span aria-hidden>/</span></>}
+        <span aria-current="page">{title}</span>
+      </nav>}
       <h1>{title}</h1>
       {description && <p>{description}</p>}
     </div>

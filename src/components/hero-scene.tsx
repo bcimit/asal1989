@@ -71,13 +71,25 @@ export function HeroScene() {
     scene.add(rim);
 
     let frameId = 0;
+    let onScreen = true;
     let running = true;
-    const timer = new THREE.Timer();
+    let elapsed = 0;
+    let lastTime = performance.now();
     const tmpColor = new THREE.Color();
 
-    function render() {
-      timer.update();
-      const t = timer.getElapsed();
+    function start() {
+      if (running && !frameId) {
+        lastTime = performance.now();
+        frameId = requestAnimationFrame(render);
+      }
+    }
+
+    function render(now: number) {
+      frameId = 0;
+      // Advance only while visible, so the wave resumes smoothly instead of jumping.
+      elapsed += Math.min((now - lastTime) / 1000, 0.1);
+      lastTime = now;
+      const t = elapsed;
       const pos = position;
       for (let i = 0; i < pos.count; i++) {
         const x = pos.getX(i);
@@ -98,17 +110,18 @@ export function HeroScene() {
       renderer.render(scene, camera);
       if (running) frameId = requestAnimationFrame(render);
     }
-    frameId = requestAnimationFrame(render);
+    start();
 
     const io = new IntersectionObserver(([entry]) => {
-      running = entry.isIntersecting && document.visibilityState === "visible";
-      if (running && !frameId) frameId = requestAnimationFrame(render);
+      onScreen = entry.isIntersecting;
+      running = onScreen && document.visibilityState === "visible";
+      start();
     }, { threshold: 0.01 });
     io.observe(mount);
 
     function onVisibility() {
-      running = document.visibilityState === "visible";
-      if (running && !frameId) frameId = requestAnimationFrame(render);
+      running = onScreen && document.visibilityState === "visible";
+      start();
     }
     document.addEventListener("visibilitychange", onVisibility);
 
