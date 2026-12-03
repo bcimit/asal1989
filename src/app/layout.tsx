@@ -16,6 +16,8 @@ export const metadata: Metadata = {
   description: site.description,
   openGraph: { type: "website", siteName: site.name, locale: "en_IN" },
   twitter: { card: "summary_large_image", images: ["/opengraph-image"] },
+  // The GitHub Pages build is a preview copy; keep it out of search results.
+  ...(process.env.GITHUB_PAGES === "true" ? { robots: { index: false, follow: false } } : {}),
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
