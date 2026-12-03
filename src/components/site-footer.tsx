@@ -55,5 +55,15 @@ export function SiteFooter() {
       <a href={site.whatsapp.href}><MessageCircle size={18} aria-hidden />WhatsApp</a>
       <Link href="/contact"><Mail size={18} aria-hidden />Enquire</Link>
     </nav>
+    <a
+      className="whatsapp-float"
+      href={`${site.whatsapp.href}?text=${encodeURIComponent("Hi Blue & White, I'd like to know about your HR services.")}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Chat with us on WhatsApp, ${site.whatsapp.label}`}
+    >
+      <MessageCircle size={26} aria-hidden />
+      <span className="whatsapp-float-label">Chat on WhatsApp</span>
+    </a>
   </>;
 }
