@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Building2, CheckCircle2, HardHat, MapPin, MessageCircle, ShieldCheck, Utensils } from "lucide-react";
-import { HeroSceneLoader } from "@/components/hero-scene-loader";
+import { HeroSceneLoader, ProcessPathLoader } from "@/components/hero-scene-loader";
 import { SectionHeading } from "@/components/page-intro";
 import { ServiceGrid } from "@/components/service-grid";
 import { engagementSteps, industries, locations, reasons, site, valueProps } from "@/content/site";
@@ -104,6 +104,7 @@ export default function Home() {
 
       <section className="section shell">
         <SectionHeading eyebrow="How it works" title="A fixed process, run every month" />
+        <ProcessPathLoader />
         <div className="process-grid">
           {engagementSteps.map(({ title, note }) => (
             <div className="process-step" key={title}>
