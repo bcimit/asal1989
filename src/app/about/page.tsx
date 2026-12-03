@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, Award, Target, Users } from "lucide-react";
 import { PageIntro, SectionHeading } from "@/components/page-intro";
 import { TestimonialGrid } from "@/components/testimonial-grid";
+import { TiltCard } from "@/components/tilt-card";
 import { engagementSteps, industries, reasons, team } from "@/content/site";
 import { withBasePath } from "@/lib/base-path";
 
@@ -22,8 +23,10 @@ export default function About() {
 
     <section className="section shell feature-grid" id="mission">
       <div className="feature-image-wrap">
-        <Image className="feature-image" src={withBasePath("/images/team.webp")} alt="" width={539} height={360} sizes="(max-width: 900px) 100vw, 45vw" />
-        <div className="feature-tag">Founded by HR practitioners</div>
+        <TiltCard>
+          <Image src={withBasePath("/images/office-reception.webp")} alt="Blue & White HR Management Services logo on the office reception wall" width={1000} height={1000} sizes="(max-width: 900px) 100vw, 45vw" priority />
+          <div className="feature-tag tilt-layer">Founded by HR practitioners</div>
+        </TiltCard>
       </div>
       <div>
         <h4>Who we are</h4>
