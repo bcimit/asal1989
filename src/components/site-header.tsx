@@ -1,6 +1,6 @@
 "use client";
 
-import { BriefcaseBusiness, ChevronDown, House, Mail, Menu, MessageSquare, Phone, UsersRound, X } from "lucide-react";
+import { BriefcaseBusiness, ChevronDown, Clock, House, Mail, MapPin, Menu, MessageSquare, Phone, UsersRound, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -42,11 +42,14 @@ export function SiteHeader() {
     }}>
       <div className="header-top">
         <div className="shell">
-          <div className="header-top-left">
-            <a href={site.phone.href}><Phone size={13} aria-hidden />{site.phone.label}</a>
-            <a href={`mailto:${site.email}`}><Mail size={13} aria-hidden />{site.email}</a>
-          </div>
-          <div className="header-top-right">Serving {site.cities.join(" · ")}</div>
+          <ul className="header-top-info" aria-label="Business details">
+            <li><MapPin size={14} aria-hidden />{site.cities.join(" · ")}</li>
+            <li><Clock size={14} aria-hidden />{site.hours}</li>
+          </ul>
+          <ul className="header-top-contact" aria-label="Contact">
+            <li><a href={site.phone.href}><Phone size={14} aria-hidden />{site.phone.label}</a></li>
+            <li><a href={`mailto:${site.email}`}><Mail size={14} aria-hidden />{site.email}</a></li>
+          </ul>
         </div>
       </div>
       <div className="shell navigation">
