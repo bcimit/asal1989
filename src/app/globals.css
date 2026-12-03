@@ -173,6 +173,7 @@ button { cursor: pointer; font-family: inherit; }
 .feature-grid.reverse > * { direction: ltr; }
 .feature-image-wrap { position: relative; }
 .feature-image { width: 100%; height: auto; aspect-ratio: 1.45; object-fit: cover; border-radius: 1rem; background: var(--paper); }
+.feature-image-portrait { aspect-ratio: 4 / 5; max-width: 460px; margin-inline: auto; object-position: center 20%; }
 .feature-tag { position: absolute; bottom: -1rem; right: -1rem; background: var(--navy-950); color: var(--white); padding: 0.9rem 1.2rem; border-radius: 0.7rem; font-weight: 650; font-size: 0.9rem; box-shadow: 0 1rem 2rem rgba(6,20,35,0.3); }
 .feature-grid h4 { margin-bottom: 0.6rem; }
 .feature-grid p { color: var(--muted); font-size: 1.02rem; }

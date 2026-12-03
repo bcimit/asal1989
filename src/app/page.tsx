@@ -132,7 +132,7 @@ export default function Home() {
             </div>
           </div>
           <div className="feature-image-wrap">
-            <Image className="feature-image" src={withBasePath("/images/hero.webp")} alt="" width={720} height={496} sizes="(max-width: 900px) 100vw, 45vw" />
+            <Image className="feature-image feature-image-portrait" src={withBasePath("/images/service-6.webp")} alt="Three site workers in hard hats and hi-vis vests" width={400} height={500} sizes="(max-width: 900px) 100vw, 45vw" />
           </div>
         </div>
       </section>
